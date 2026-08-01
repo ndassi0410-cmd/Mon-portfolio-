@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>Glorie Dorcas Ndassi — Vidéographe &amp; Monteuse Audiovisuelle</title>
+<meta name="description" content="Portfolio de Glorie Dorcas Ndassi Poutong, vidéographe et monteuse audiovisuelle. Montage vidéo, réalisation, design et photographie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:        #171B20;
+    --bg-alt:    #1E2429;
+    --bg-card:   #21272E;
+    --line:      #2D343C;
+    --accent:    #C9A227;
+    --accent-soft:#E4C766;
+    --text:      #EDEEF1;
+    --text-muted:#95A0AA;
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'Bebas Neue', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  ::selection{ background:var(--accent); color:#171B20; }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--accent-soft);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(23,27,32,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height: 72px;
+  }
+  .brand{
+    font-family: var(--display);
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+  .brand span{ color: var(--accent); }
+  .navlinks{
+    display:flex;
+    gap: 28px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .navlinks a:hover{ color: var(--accent-soft); }
+  .navtoggle{ display:none; }
+
+  @media (max-width: 720px){
+    .navlinks{ display:none; }
+  }
+
+  /* ---------- TIMELINE SIGNATURE ---------- */
+  .timeline-bar{
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .timeline-track{
+    position: relative;
+    flex: 1;
+    height: 2px;
+    background: var(--line);
+  }
+  .timeline-fill{
+    position:absolute;
+    left:0; top:0; bottom:0;
+    background: var(--accent);
+    width: var(--fill, 0%);
+  }
+  .timeline-head{
+    position:absolute;
+    top:50%;
+    left: var(--fill, 0%);
+    width: 12px; height:12px;
+    border-radius:50%;
+    background: var(--accent-soft);
+    transform: translate(-50%,-50%);
+    box-shadow: 0 0 0 4px rgba(201,162,39,0.15);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 96px 0 72px;
+    border-bottom: 1px solid var(--line);
+  }
+  .rec{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--accent-soft);
+    margin-bottom: 28px;
+  }
+  .rec::before{
+    content:"";
+    width:8px; height:8px;
+    border-radius:50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .rec::before{ animation:none; }
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; } 50%{ opacity:0.35; }
+  }
+
+  .hero h1{
+    font-family: var(--display);
+    font-size: clamp(3rem, 9vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+  .hero h1 em{
+    font-style:normal;
+    color: var(--accent);
+  }
+  .hero .role{
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-top: 18px;
+    letter-spacing: 0.03em;
+  }
+  .hero p.pitch{
+    max-width: 560px;
+    margin-top: 22px;
+    font-size: 1.08rem;
+    color: var(--text-muted);
+  }
+  .hero-cta{
+    display:flex;
+    gap: 16px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    padding: 14px 26px;
+    border-radius: 2px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .btn-primary{
+    background: var(--accent);
+    color: #171B20;
+    font-weight:600;
+  }
+  .btn-primary:hover{ background: var(--accent-soft); transform: translateY(-1px); }
+  .btn-ghost{
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+  .btn-ghost:hover{ border-color: var(--accent); color: var(--accent-soft); }
+
+  .hero .timeline-bar{ margin-top: 56px; }
+
+  .hero-inner{
+    display:grid;
+    grid-template-columns: 1fr auto;
+    gap: 56px;
+    align-items:center;
+  }
+  .hero-photo{
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    overflow:hidden;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 0 8px rgba(201,162,39,0.08);
+    flex-shrink:0;
+  }
+  .hero-photo img{
+    width:100%; height:100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  @media (max-width: 800px){
+    .hero-inner{ grid-template-columns: 1fr; }
+    .hero-photo{ width: 160px; height:160px; order:-1; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 72px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 22px; height:1px;
+    background: var(--accent);
+  }
+  h2.title{
+    font-family: var(--display);
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    letter-spacing: 0.01em;
+    margin-bottom: 28px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 48px;
+    align-items:start;
+  }
+  .about-grid p{ color: var(--text-muted); margin-bottom: 16px; max-width: 60ch; }
+  .langs{
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 24px;
+  }
+  .langs h3{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .lang-row{ display:flex; justify-content:space-between; padding: 8px 0; border-bottom:1px solid var(--line); font-size:0.92rem; }
+  .lang-row:last-child{ border-bottom:none; }
+  .lang-level{ font-family:var(--mono); color: var(--accent-soft); font-size:0.8rem; }
+
+  @media (max-width: 800px){
+    .about-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------- EXPERIENCE / TIMELINE LIST ---------- */
+  .tline{ position:relative; padding-left: 32px; }
+  .tline::before{
+    content:"";
+    position:absolute; left:5px; top:6px; bottom:6px;
+    width:1px; background: var(--line);
+  }
+  .titem{ position:relative; padding-bottom: 40px; }
+  .titem:last-child{ padding-bottom:0; }
+  .titem::before{
+    content:"";
+    position:absolute; left:-32px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .titem .tc{
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent-soft);
+    margin-bottom: 6px;
+    display:block;
+  }
+  .titem h3{ font-size: 1.15rem; margin-bottom: 4px; }
+  .titem .org{ color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; }
+  .titem p{ color: var(--text-muted); font-size: 0.95rem; max-width: 60ch; }
+
+  /* ---------- SKILLS ---------- */
+  .skills-cols{ display:grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .tool-list{ display:flex; flex-wrap:wrap; gap:10px; }
+  .tool{
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    background: var(--bg-card);
+  }
+  .skill-label{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 720px){
+    .skills-cols{ grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 780px){
+    .proj-grid{ grid-template-columns: 1fr; }
+  }
+  .proj-card{
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .proj-card:hover{ border-color: var(--accent); transform: translateY(-2px); }
+  .proj-frame{
+    aspect-ratio: 16/9;
+    background:
+      repeating-linear-gradient(90deg, #262D34 0 2px, transparent 2px 22px),
+      var(--bg-alt);
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    border-bottom: 1px solid var(--line);
+  }
+  .proj-frame .play{
+    width: 52px; height:52px;
+    border-radius:50%;
+    border: 1px solid var(--accent);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .proj-frame .play::before{
+    content:"";
+    border-style: solid;
+    border-width: 8px 0 8px 13px;
+    border-color: transparent transparent transparent var(--accent-soft);
+    margin-left: 3px;
+  }
+  .proj-frame .badge{
+    position:absolute; top:12px; left:12px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 1px solid var(--line);
+    padding: 4px 8px;
+  }
+  .proj-body{ padding: 22px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .proj-body h3{ font-size: 1.05rem; }
+  .proj-body p{ color: var(--text-muted); font-size: 0.9rem; }
+  .proj-body .rolelab{
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .proj-link{
+    margin-top: auto;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--text);
+    display:inline-flex; align-items:center; gap:6px;
+    padding-top: 10px;
+  }
+  .proj-link:hover{ color: var(--accent-soft); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 720px){ .contact-grid{ grid-template-columns: 1fr; } }
+  .ccard{
+    border: 1px solid var(--line);
+    background: var(--bg-card);
+    padding: 24px;
+  }
+  .ccard .clabel{
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .ccard .cval{ font-size: 1.05rem; }
+  .ccard a.cval:hover{ color: var(--accent-soft); }
+
+  footer{
+    padding: 32px;
+    text-align:center;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  footer span{ color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">GLORIE<span>·</span>DORCAS</div>
+    <div class="navlinks">
+      <a href="#about">À propos</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <div class="rec">REC · MONTAGE EN COURS</div>
+        <h1>NDASSI POUTONG<br><em>Glorie Dorcas</em></h1>
+        <div class="role">VIDÉOGRAPHE &amp; MONTEUSE AUDIOVISUELLE</div>
+        <p class="pitch">Du tournage au montage final, je construis des vidéos claires et soignées — réalisation, montage audiovisuel, avec une touche design et photographie pour donner du sens à chaque image.</p>
+        <div class="hero-cta">
+          <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+          <a href="#contact" class="btn btn-ghost">Me contacter</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="profile-photo.jpg" alt="Portrait de NDASSI POUTONG Glorie Dorcas">
+      </div>
+    </div>
+    <div class="timeline-bar" aria-hidden="true">
+      <span>00:00:00:00</span>
+      <div class="timeline-track"><div class="timeline-fill" style="--fill:18%"></div><div class="timeline-head" style="--fill:18%"></div></div>
+      <span>FIN</span>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">00:01 — Présentation</div>
+    <h2 class="title">À propos</h2>
+    <div class="about-grid">
+      <div>
+        <p>Spécialisée dans le montage vidéo et la réalisation audiovisuelle, j'interviens également en design graphique et en photographie pour construire des contenus visuels cohérents, du concept à la diffusion.</p>
+        <p>Formée à la pédagogie et passionnée par l'image, j'allie rigueur, sens de l'organisation et sensibilité artistique dans chaque projet, qu'il s'agisse d'une vidéo institutionnelle, promotionnelle ou d'un contenu de communication.</p>
+      </div>
+      <div class="langs">
+        <h3>Langues</h3>
+        <div class="lang-row"><span>Français</span><span class="lang-level">COURANT</span></div>
+        <div class="lang-row"><span>Anglais</span><span class="lang-level">COURANT</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <div class="eyebrow">00:02 — Parcours</div>
+    <h2 class="title">Formation &amp; Expérience</h2>
+    <div class="tline">
+      <div class="titem">
+        <span class="tc">FORMATION</span>
+        <h3>Diplôme de Qualification Professionnelle — Montage audiovisuel</h3>
+        <div class="org">DQP en montage audiovisuel</div>
+        <p>Formation spécialisée dans les techniques de montage vidéo et de post-production audiovisuelle.</p>
+      </div>
+      <div class="titem">
+        <span class="tc">FORMATION</span>
+        <h3>CAPIEMP</h3>
+        <div class="org">Certificat d'aptitude pédagogique des instituteurs de l'enseignement maternelle et primaire</div>
+        <p>Formation pédagogique dans l'enseignement maternel et primaire.</p>
+      </div>
+      <div class="titem">
+        <span class="tc">STAGE</span>
+        <h3>Réalisatrice vidéo — Stage</h3>
+        <div class="org">YGraphic Design</div>
+        <p>Conception et réalisation de vidéos promotionnelles pour les services de l'entreprise (photographie et vidéographie), incluant des contenus de conseil destinés aux internautes pour les guider dans le choix d'un prestataire selon leur événement.</p>
+      </div>
+      <div class="titem">
+        <span class="tc">PROJET</span>
+        <h3>Vidéo de communication — Séminaire DSF</h3>
+        <div class="org">Projet de groupe, cadre scolaire</div>
+        <p>Réalisation d'une vidéo d'invitation et de communication pour un séminaire consacré à la Déclaration Statistique et Fiscale (DSF), présentant la démarche de constitution du dossier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <div class="eyebrow">00:03 — Compétences</div>
+    <h2 class="title">Outils &amp; savoir-faire</h2>
+    <div class="skills-cols">
+      <div>
+        <div class="skill-label">Montage &amp; post-production</div>
+        <div class="tool-list">
+          <span class="tool">Premiere Pro</span>
+          <span class="tool">After Effects</span>
+          <span class="tool">CapCut</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-label">Design &amp; photographie</div>
+        <div class="tool-list">
+          <span class="tool">Photoshop</span>
+          <span class="tool">Illustrator</span>
+          <span class="tool">Lightroom</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap">
+    <div class="eyebrow">00:04 — Réalisations</div>
+    <h2 class="title">Projets</h2>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-frame"><span class="badge">Facebook</span><div class="play"></div></div>
+        <div class="proj-body">
+          <span class="rolelab">Réalisation &amp; montage</span>
+          <h3>Séminaire DSF — vidéo d'invitation</h3>
+          <p>Projet de groupe réalisé en cadre scolaire : vidéo de communication invitant à un séminaire sur la Déclaration Statistique et Fiscale (DSF) et la constitution du dossier.</p>
+          <a class="proj-link" href="https://www.facebook.com/share/v/1DDqKFPzX2/" target="_blank" rel="noopener">Voir la vidéo ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-frame"><span class="badge">TikTok</span><div class="play"></div></div>
+        <div class="proj-body">
+          <span class="rolelab">Montage &amp; réalisation</span>
+          <h3>YGraphic Design — Vidéo promotionnelle 1</h3>
+          <p>Réalisée durant le stage chez YGraphic Design : mise en avant des services de photographie et de vidéographie de l'entreprise.</p>
+          <a class="proj-link" href="https://vm.tiktok.com/ZS4B5AbvA/" target="_blank" rel="noopener">Voir la vidéo ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-frame"><span class="badge">TikTok</span><div class="play"></div></div>
+        <div class="proj-body">
+          <span class="rolelab">Montage &amp; réalisation</span>
+          <h3>YGraphic Design — Vidéo promotionnelle 2</h3>
+          <p>Contenu conseil destiné aux internautes pour bien choisir leur photographe ou vidéaste selon leur événement.</p>
+          <a class="proj-link" href="https://vm.tiktok.com/ZS4B5hPg6/" target="_blank" rel="noopener">Voir la vidéo ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-frame"><span class="badge">TikTok</span><div class="play"></div></div>
+        <div class="proj-body">
+          <span class="rolelab">Montage &amp; réalisation</span>
+          <h3>YGraphic Design — Vidéo promotionnelle 3</h3>
+          <p>Vidéo de promotion des services audiovisuels de l'entreprise, réalisée dans le cadre du stage.</p>
+          <a class="proj-link" href="https://vm.tiktok.com/ZS4B5UPDw/" target="_blank" rel="noopener">Voir la vidéo ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow">00:05 — Contact</div>
+    <h2 class="title">Travaillons ensemble</h2>
+    <div class="contact-grid">
+      <div class="ccard">
+        <div class="clabel">Email</div>
+        <a class="cval" href="mailto:ndassi0410@gmail.com">ndassi0410@gmail.com</a>
+      </div>
+      <div class="ccard">
+        <div class="clabel">Téléphone</div>
+        <a class="cval" href="tel:+237659929730">659 929 730</a><br>
+        <a class="cval" href="tel:+237676295194">676 295 194</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 <span>NDASSI POUTONG Glorie Dorcas</span> — Vidéographe &amp; Monteuse Audiovisuelle
+</footer>
+
+</body>
+</html>
